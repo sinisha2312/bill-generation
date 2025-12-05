@@ -1,0 +1,139 @@
+
+package com.example.demo.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.model.Bill;
+import com.example.demo.model.BillItemm;
+import com.example.demo.repo.billrepository;
+
+@CrossOrigin(origins = "*")
+@RestController
+@RequestMapping("/api/bill")
+
+public class billcontroller {
+	@Autowired
+	
+	private billrepository billrep;
+	
+	@PostMapping("/create")
+	
+	public Bill createbill(@RequestBody Bill bill) {
+		package com.example.demo.controller;
+
+		import java.util.List;
+
+		import org.springframework.beans.factory.annotation.Autowired;
+		import org.springframework.web.bind.annotation.*;
+
+		import com.example.demo.model.Bill;
+		import com.example.demo.model.BillItemm;
+		import com.example.demo.repo.billrepository;
+
+		@CrossOrigin(origins = "*")
+		@RestController
+		@RequestMapping("/api/bill")
+		public class billcontroller {
+
+		    @Autowired
+		    private billrepository billrep;
+
+		    @PostMapping("/create")
+		    public Bill createbill(@RequestBody Bill bill) {
+
+		        // ✅ Null protection
+		        if (bill.getItems() == null || bill.getItems().isEmpty()) {
+		            throw new RuntimeException("No items found in bill");
+		        }
+
+		        double total = 0;
+
+		        for (BillItemm itemm : bill.getItems()) {
+		            double amount = itemm.getPrice() * itemm.getQuantity();
+		            itemm.setAmount(amount);
+		            itemm.setBill(bill);
+		            total += amount;
+		        }
+
+		        bill.setTotal(total);
+
+		        // ✅ Correct save
+		        return billrep.save(bill);
+		    }
+
+		    @GetMapping("/all")
+		    public List<Bill> getAllBills() {
+		        return billrep.findAll();
+		    }
+
+		    @DeleteMapping("/{id}")
+		    public String deletebill(@PathVariable int id) {
+		        billrep.deleteById(id);
+		        return "Bill deleted";
+		    }
+		}
+
+		
+		double total=0;
+		
+		for(BillItemm itemm: bill.getItems()) {
+			double amount = itemm.getPrice() * itemm.getQuantity();
+			itemm.setAmount(amount);
+			itemm.setBill(bill);
+		     total+= amount;	
+		}
+		bill.setTotal(total);
+		return billrep.save(bill);
+		
+	}
+	
+	
+	@GetMapping("/all")
+	public List<Bill>getAllBills(){
+		return billrep.findAll();
+	}
+	
+	@DeleteMapping("/{id}")
+	public String deletebill(@PathVariable int id) {
+		billrep.deleteById(id);
+		return "bill deleted";
+	}
+	
+//	@PutMapping("/update{id}")
+//	public bill updateBill(@PathVariable int id,@RequestBody bill newbill) {
+//		bill exisBill=billrep.findById(id)
+//				.orElseThrow(()->new RuntimeException("bill not found"));
+//				
+//		exisBill.setCustomerName(newbill.getCustomerName());
+//		exisBill.setAddress(newbill.getAddress());
+//		exisBill.setPhone(newbill.getPhone());
+//		
+//		exisBill.getItems().clear();
+//		
+//		double total=0;
+//		
+//		for(BillItemm item: newbill.getItems()) {
+//			double amount = item.getPrice() * item.getQuantity();
+//			item.setAmount(amount);
+//		     total+= amount;	
+//		     
+//		     item.setBill(exisBill);
+//		     exisBill.getItems().add(item);
+//		}
+//		exisBill.setTotal(total);
+//		return billrep.save(exisBill);
+//		
+//		
+//	}
+
+}

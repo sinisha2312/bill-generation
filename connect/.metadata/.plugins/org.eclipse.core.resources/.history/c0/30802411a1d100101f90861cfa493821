@@ -1,0 +1,25 @@
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.example.demo.model.Bill;
+import com.example.demo.model.BillItemm;
+
+@PostMapping("/create")
+public Bill createbill(@RequestBody Bill bill) {
+
+    // protect against null or empty list
+    if (bill.getItems() == null || bill.getItems().isEmpty()) {
+        throw new RuntimeException("No items found in bill");
+    }
+
+    double total = 0;
+
+    for (BillItemm itemm : bill.getItems()) {
+        double amount = itemm.getPrice() * itemm.getQuantity();
+        itemm.setAmount(amount);
+        itemm.setBill(bill);
+        total += amount;
+    }
+
+    bill.setTotal(total);
+    return billrep.save(bill);   // use repository instance (not Bill.save)
+}

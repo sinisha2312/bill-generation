@@ -1,0 +1,37 @@
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.model.Bill;
+import com.example.demo.model.BillItemm;
+import com.example.demo.repo.billrepository;
+@RestController
+@RequestMapping("/api/b")
+
+public class billcontroller{
+@Autowired
+private billrepository billrep;
+public Bill createbill(@RequestBody Bill bill) {
+	
+	@PostMapping("/create")
+
+
+    // protect against null or empty list
+    if (bill.getItems() == null || bill.getItems().isEmpty()) {
+        throw new RuntimeException("No items found in bill");
+    }
+
+    double total = 0;
+
+    for (BillItemm itemm : bill.getItems()) {
+        double amount = itemm.getPrice() * itemm.getQuantity();
+        itemm.setAmount(amount);
+        itemm.setBill(bill);
+        total += amount;
+    }
+
+    bill.setTotal(total);
+    return billrep.save(bill);   // use repository instance (not Bill.save)
+}

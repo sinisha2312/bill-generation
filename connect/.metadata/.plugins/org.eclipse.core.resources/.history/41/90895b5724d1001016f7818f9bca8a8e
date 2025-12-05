@@ -1,0 +1,89 @@
+
+package com.example.demo.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class BillItemm {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	
+	private int id;
+	private String productname;
+	private double price;
+	private int quantity;
+	private double amount;
+	
+	
+	@ManyToOne
+	@JoinColumn(name="billid")
+	private bill bill;
+
+
+	public int getId() {
+		return id;
+	}
+
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+
+	public String getProductname() {
+		return productname;
+	}
+
+
+	public void setProductname(String productname) {
+		this.productname = productname;
+	}
+
+
+	public double getPrice() {
+		return price;
+	}
+
+
+	public void setPrice(double price) {
+		this.price = price;
+	}
+
+
+	public int getQuantity() {
+		return quantity;
+	}
+
+
+	public void setQuantity(int quantity) {
+		this.quantity = quantity;
+	}
+
+
+	public double getAmount() {
+		return amount;
+	}
+
+
+	public void setAmount(double amount) {
+		this.amount = amount;
+	}
+
+
+	public bill getBill() {
+		return bill;
+	}
+
+
+	public void setBill(bill bill) {
+		this.bill
+	}
+	
+
+}
+

@@ -1,0 +1,52 @@
+package com.example.demo.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.demo.model.Bill;
+import com.example.demo.model.BillItemm;
+import com.example.demo.repo.billrepository;
+
+@CrossOrigin(origins = "*")
+@RestController
+@RequestMapping("/api/bill")
+public class billcontroller {
+
+    @Autowired
+    private billrepository billrep;
+
+    @PostMapping("/create")
+    public Bill createbill(@RequestBody Bill bill) {
+
+        if (bill.getItems() == null || bill.getItems()) {
+            throw new RuntimeException("No items found in bill");
+        }
+
+        double total = 0;
+
+        for (BillItemm itemm : bill.getItems()) {
+            double amount = itemm.getPrice() * itemm.getQuantity();
+            itemm.setAmount(amount);
+            itemm.setBill(bill);
+            total += amount;
+        }
+
+        bill.setTotal(total);
+
+        // ✅ Correct save
+        return billrep.save(bill);
+    }
+
+    @GetMapping("/all")
+    public List<Bill> getAllBills() {
+        return billrep.findAll();
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletebill(@PathVariable int id) {
+        billrep.deleteById(id);
+        return "Bill deleted";
+    }
+}

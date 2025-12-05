@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Supermarket Billing</title>
+</head>
+<body>
+<h1>SUPERMARKET BILLING</h1>
+<h2>Customer Details</h2>
+<input id="name" placeholder="Customer Name"><br>
+<input id="address" placeholder="Address"><br>
+<input id="phone" placeholder="Phone"><br>
+
+<h3>Product Details</h3>
+<input id="product" placeholder="Product Name"><br>
+<input id="price" placeholder="Price"><br>
+<input id="qty" placeholder="Quantity"><br>
+
+<button onclick="addItem()">Add Item</button>
+
+<h3>Items</h3>
+<ul id="items"></ul>
+
+<button onclick="submitBill()">Generate Bill</button>
+
+<h3 id="result"></h3>
+
+<script>
+let billItems = [];
+
+function addItem() {
+
+  const item = {
+    productName: document.getElementById("product").value,
+    price: parseFloat(document.getElementById("price").value),
+    quantity: parseInt(document.getElementById("qty").value)
+  };
+
+  billItems.push(item);
+
+  let li = document.createElement("li");
+  li.innerText = item.productName + " - " + item.price + " x " + item.quantity;
+  document.getElementById("items").appendChild(li);
+
+}
+
+function submitBill(){
+
+   const bill = {
+     customerName: document.getElementById("name").value,
+     address: document.getElementById("address").value,
+     phone: document.getElementById("phone").value,
+     items: billItems
+   };
+
+   fetch("http://localhost:8080/api/bill/create", {
+     method: "POST",
+     headers: {"Content-Type":"application/json"},
+     body: JSON.stringify(bill)
+   })
+   .then(res=>res.json())
+   .then(data=>{
+    console.log(data);
+     document.getElementById("result").innerHTML =
+       " Bill Generated<br>Total = ₹" + (data.total ?? "error");
+   });
+
+}
+</script>
+
+</body>
+</html>
